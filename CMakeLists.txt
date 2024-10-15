@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.18)
 
-project(qgama LANGUAGES CXX VERSION "2.07")
+project(qgama LANGUAGES CXX VERSION "2.08")
 
 set(QGAMA_CONFIGURE_NAME      ${PROJECT_NAME})
 set(QGAMA_CONFIGURE_VERSION   ${PROJECT_VERSION})
@@ -44,7 +44,8 @@ if (NOT DEFINED CMAKE_PREFIX_PATH)
 #
 if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
 #   set(CMAKE_PREFIX_PATH "~/Qt/6.5.3/gcc_64/")
-    set(CMAKE_PREFIX_PATH "~/Qt/6.6.0/gcc_64/")
+#   set(CMAKE_PREFIX_PATH "~/Qt/6.6.0/gcc_64/")
+    set(CMAKE_PREFIX_PATH "~/Qt/6.8.0/gcc_64/") # sudo apt-get install libcups2-dev
 endif()
 #
 #   $ cmake .. -G Ninja
