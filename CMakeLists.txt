@@ -45,7 +45,7 @@ if (NOT DEFINED CMAKE_PREFIX_PATH)
 if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
 #   set(CMAKE_PREFIX_PATH "~/Qt/6.5.3/gcc_64/")
 #   set(CMAKE_PREFIX_PATH "~/Qt/6.6.0/gcc_64/")
-    set(CMAKE_PREFIX_PATH "~/Qt/6.8.0/gcc_64/") # sudo apt-get install libcups2-dev
+    set(CMAKE_PREFIX_PATH "~/Qt/6.8.0/gcc_64/") # apt-get install libcups2-dev
 endif()
 #
 #   $ cmake .. -G Ninja
@@ -56,7 +56,8 @@ endif()
 #
 if (${CMAKE_SYSTEM_NAME} MATCHES "Windows")
 #   set(CMAKE_PREFIX_PATH "C:/Qt/6.2.2/msvc2019_64/")
-    set(CMAKE_PREFIX_PATH "C:/Qt/6.6.0/msvc2019_64/")
+#   set(CMAKE_PREFIX_PATH "C:/Qt/6.6.0/msvc2019_64/")
+    set(CMAKE_PREFIX_PATH "C:/Qt/6.8.0/msvc2022_64/")
 endif()
 #
 # On Windows you can build qgama either with QtCreator, Visual Studio
