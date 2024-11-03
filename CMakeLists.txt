@@ -28,6 +28,16 @@ set(CMAKE_AUTORCC ON)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Display kit name for Windows build in Help/About see qgamacontrolpanel.cpp
+if(MINGW)
+    set(ABOUT_KIT_NAME "MinGW")
+elseif(MSVC)
+    set(ABOUT_KIT_NAME "MSVC")
+else()
+    set(ABOUT_KIT_NAME "")
+endif()
+
+add_compile_definitions(ABOUT_KIT_NAME="${ABOUT_KIT_NAME}")
 
 # CMAKE_PREFIX_PATH  By default this is empty. It is intended to be set by
 # the project. You can use CMakeLists.txt as it is or set up the environment

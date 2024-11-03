@@ -86,11 +86,12 @@ void PointEditor::pointDelete()
     if (q != QMessageBox::Ok) return;
 
     pointModel->removeRows(pointLogicalIndex,1, QModelIndex());
-    emit warning(tr("Points changed"));
+    pointChanged();
 }
 
 void PointEditor::pointChanged()
 {
+    lnet->update_points();
     emit warning(tr("Points changed"));
 }
 
