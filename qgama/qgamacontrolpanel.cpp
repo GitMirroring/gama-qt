@@ -29,6 +29,7 @@
 #include <QMenuBar>
 #include <QStatusBar>
 #include <QFontDialog>
+#include <QtGlobal>
 #include <QDebug>
 
 #include "constants.h"
@@ -470,6 +471,15 @@ void QGamaControlPanel::on_action_About_qgama_triggered()
                   "<p>You should have received a copy of the GNU General Public License "
                   " along with this program.  If not, see <a "
                   "href='http://www.gnu.org/licenses/'>http://www.gnu.org/licenses/</a>.</p>"
+
+#if defined(Q_OS_LINUX)
+                  /* without this empty paragraph the licence URL was not displayed
+                   * in Qt 6.8.0 Linux build
+                   *
+                   * #include <QtGlobal>
+                   */
+                  "<p></p>"
+#endif
                   );
     about.exec();
 }
