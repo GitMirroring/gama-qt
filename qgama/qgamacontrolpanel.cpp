@@ -29,7 +29,6 @@
 #include <QMenuBar>
 #include <QStatusBar>
 #include <QFontDialog>
-#include <QtGlobal>
 #include <QDebug>
 
 #include "constants.h"
@@ -282,15 +281,7 @@ void QGamaControlPanel::dbSlot()
 
 void QGamaControlPanel::closeEvent(QCloseEvent * event)
 {
-    QMessageBox confirm(this);
-#if defined(Q_OS_LINUX)
-      /* Qt 6.8.0 Linux build
-       *
-       * without explicit call to confirm.show() the call confirm.exec()
-       * is not rendered corectly
-       */
-    confirm.show();
-#endif
+    QMessageBox confirm;
     confirm.setText(tr("Do you really want to exit the program?"));
     confirm.setStandardButtons(QMessageBox::Cancel | QMessageBox::Yes);
     if (NetworkAdjustmentPanel::allNetworkAdjustmentPanelsList.size() > 0)
@@ -298,7 +289,6 @@ void QGamaControlPanel::closeEvent(QCloseEvent * event)
         confirm.addButton(QMessageBox::YesAll);
     }
     confirm.setDefaultButton  (QMessageBox::Cancel);
-
     int dialogCode  = confirm.exec();
 
     if (dialogCode == QMessageBox::Yes)
@@ -480,16 +470,6 @@ void QGamaControlPanel::on_action_About_qgama_triggered()
                   "<p>You should have received a copy of the GNU General Public License "
                   " along with this program.  If not, see <a "
                   "href='http://www.gnu.org/licenses/'>http://www.gnu.org/licenses/</a>.</p>"
-
-#if defined(Q_OS_LINUX)
-                  /* Qt 6.8.0 Linux build
-                   *
-                   * without this empty paragraph the licence URL was not displayed
-                   *
-                   * #include <QtGlobal>
-                   */
-                  "<p></p>"
-#endif
                   );
     about.exec();
 }
