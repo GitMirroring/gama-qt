@@ -1,6 +1,7 @@
 # Improved script with assistance from OpenAI's ChatGPT (2023-10-28)
 # Original script by Ales Cepek
 
+# Example: ./deploy-win64-qgama.ps1 -ver '2.08'
 param (
     [string]$ver = "2.08",  # release version
     [string]$rel = "",      # optional release directory

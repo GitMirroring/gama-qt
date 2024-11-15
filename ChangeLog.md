@@ -7,6 +7,15 @@ file database, which does not need any special knowledge from the user.
 
 http://www.gnu.org/software/gama/qgama
 
+## 2.08
+
+New build with Qt version 6.8.0
+
+* Fix erroneous handling of signal-slots in qgama.
+* Add the windows build kit name MinGW / MSVC to the Help/About qgama.
+* Update implicit parameters of deploy-win64-qgama.ps1 for version 2.08.
+
+
 ## 2.07
 
 Add two function to Observation editor
