@@ -444,7 +444,7 @@ void QGamaControlPanel::on_action_About_qgama_triggered()
 {
     QString expat_major   = QString("%1").arg(XML_MAJOR_VERSION);
     QString expat_minor   = QString("%1").arg(XML_MINOR_VERSION);
-    QString expat_version = QString(", expat %1.%2").arg(expat_major).arg(expat_minor);
+    QString expat_version = QString("%1.%2").arg(expat_major).arg(expat_minor);
 
     QMessageBox about(this);
     about.setIconPixmap(windowIcon().pixmap(iconSize().width()*2));
@@ -457,7 +457,7 @@ void QGamaControlPanel::on_action_About_qgama_triggered()
                   " Copyright (C) " + QGama::copyright + " Aleš Čepek <i>et al.</i></p>"
                   "<p>" +
                   QString(tr("Based on <a href='http://www.gnu.org/software/gama'>"
-                             "GNU gama</a> %1%2")
+                             "GNU gama</a> %1, expat %2")
                             ).arg(GNU_gama::GNU_gama_version().c_str()).arg(expat_version) +
                   "  and Qt " + QString(qVersion()) + " " + ABOUT_KIT_NAME
                   "</p>"
