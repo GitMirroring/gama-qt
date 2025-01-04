@@ -43,6 +43,7 @@
 
 #include <gnu_gama/local/localnetwork2sql.h>
 #include <gnu_gama/version.h>
+#include <gnu_gama/xml_expat.h>
 #include <gnu_gama/local/language.h>
 #include <sstream>
 
@@ -441,6 +442,15 @@ void QGamaControlPanel::load_plugins()
 
 void QGamaControlPanel::on_action_About_qgama_triggered()
 {
+
+    QString expat_version;
+    QString expat_major = QString("%1").arg(XML_MAJOR_VERSION);
+    QString expat_minor = QString("%1").arg(XML_MINOR_VERSION);
+    //if (expat_major != "1" || expat_minor != "1")  /* do not display for legacy expat 1.1 */
+    {
+      expat_version = QString(", expat %1.%2").arg(expat_major).arg(expat_minor);
+    }
+
     QMessageBox about(this);
     about.setIconPixmap(windowIcon().pixmap(iconSize().width()*2));
 
@@ -452,8 +462,8 @@ void QGamaControlPanel::on_action_About_qgama_triggered()
                   " Copyright (C) " + QGama::copyright + " Aleš Čepek <i>et al.</i></p>"
                   "<p>" +
                   QString(tr("Based on <a href='http://www.gnu.org/software/gama'>"
-                             "GNU gama</a> %1")
-                         ).arg(GNU_gama::GNU_gama_version().c_str()) +
+                             "GNU gama</a> %1%2")
+                            ).arg(GNU_gama::GNU_gama_version().c_str()).arg(expat_version) +
                   "  and Qt " + QString(qVersion()) + " " + ABOUT_KIT_NAME
                   "</p>"
 
