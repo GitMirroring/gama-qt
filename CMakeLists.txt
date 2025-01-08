@@ -2,12 +2,10 @@ cmake_minimum_required(VERSION 3.18)
 
 project(qgama LANGUAGES CXX VERSION "2.08")
 
-set(QGAMA_CONFIGURE_NAME      ${PROJECT_NAME})
-set(QGAMA_CONFIGURE_VERSION   ${PROJECT_VERSION})
-set(QGAMA_CONFIGURE_COPYRIGHT "2024")
-
 configure_file ("${CMAKE_CURRENT_SOURCE_DIR}/configure.h.in"
                 "${CMAKE_CURRENT_SOURCE_DIR}/qgama/configure.h")
+
+message("Building " ${PROJECT_NAME} " " ${PROJECT_VERSION})
 
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/gama)
     message("Qgama cannot be build without GNU Gama project")
@@ -104,11 +102,13 @@ endif()
 
 endif()  # end of CMAKE_PREFIX_PATH setting
 #
-message("   -- Qgama cmake build CMAKE_PREFIX_PATH: " ${CMAKE_PREFIX_PATH})
+message("-- Qgama cmake build CMAKE_PREFIX_PATH: " ${CMAKE_PREFIX_PATH})
 
 
-add_definitions(-DGNU_gama_expat_1_1)  # if we use local copy of expat sources
+#add_definitions(-DGNU_gama_expat_1_1)  # if we use local copy of expat sources
+#add_definitions(-DENABLE_EXPAT_1_1)
 include_directories(gama/lib qgama)
+
 
 find_package(Qt6 COMPONENTS
   Core Gui Sql Widgets PrintSupport SvgWidgets REQUIRED)
@@ -181,6 +181,19 @@ else()
     ${QGSRC}
     $<TARGET_OBJECTS:libgama>
   )
+endif()
+
+###set(ENABLE_EXPAT_1_1 ON)
+#if(${ENABLE_EXPAT_1_1}=ON)
+if(ENABLE_EXPAT_1_1)
+    message("   ***")
+    message("   *** Build with local copy of expat 1.1")
+    message("   ***")
+    add_definitions(-DGNU_gama_expat_1_1)
+    add_definitions(-DENABLE_EXPAT_1_1)
+else()
+    find_package(expat REQUIRED)
+    target_link_libraries(qgama PRIVATE expat::expat)
 endif()
 
 # Set the WIN32 flag for Windows builds
