@@ -27,6 +27,7 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Display kit name for Windows build in Help/About see qgamacontrolpanel.cpp
+#
 if(MINGW)
     set(ABOUT_KIT_NAME "MinGW")
 elseif(MSVC)
@@ -56,8 +57,7 @@ if (${CMAKE_SYSTEM_NAME} MATCHES "Linux")
     set(CMAKE_PREFIX_PATH "~/Qt/6.8.0/gcc_64/") # apt-get install libcups2-dev
 endif()
 #
-#   $ cmake .. -G Ninja
-#   $ cmake --build .
+#   $ cmake -S .. -B . -G Ninja
 #
 #
 #   Windows
@@ -76,20 +76,7 @@ endif()
 #
 # From the PowerShell prompt run
 #
-#   > cmake ..
-#   > cmake --build . --config Release
-#
-# and
-#
-#   > cpack -C Release -G ZIP
-#
-# to create the distribution archive qgama-${VERSION}-win64.zip
-#
-
-# QtCreator supports the following variables for Android, which are
-# identical to qmake Android variables.
-# Check http://doc.qt.io/qt-5/deployment-android.html for more information.
-# They need to be set before the find_package(Qt6 ...) call.
+#   > cmake -S .. -B . --config Release
 
 #if(ANDROID)
 #    set(ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android")
@@ -104,14 +91,10 @@ endif()  # end of CMAKE_PREFIX_PATH setting
 #
 message("-- Qgama cmake build CMAKE_PREFIX_PATH: " ${CMAKE_PREFIX_PATH})
 
-
-#add_definitions(-DGNU_gama_expat_1_1)  # if we use local copy of expat sources
-#add_definitions(-DENABLE_EXPAT_1_1)
 include_directories(gama/lib qgama)
 
-
 find_package(Qt6 COMPONENTS
-  Core Gui Sql Widgets PrintSupport SvgWidgets REQUIRED)
+    Core Gui Sql Widgets PrintSupport SvgWidgets REQUIRED)
 
 set(QGSRC
     qgama/main.cpp
@@ -172,25 +155,16 @@ set(QGSRC
     )
 
 if(ANDROID)
-  add_library(qgama SHARED
-    ${QGSRC}
-    $<TARGET_OBJECTS:libgama>
-  )
+    add_library(qgama SHARED ${QGSRC} $<TARGET_OBJECTS:libgama>)
 else()
-  add_executable(qgama
-    ${QGSRC}
-    $<TARGET_OBJECTS:libgama>
-  )
+    add_executable(qgama ${QGSRC} $<TARGET_OBJECTS:libgama>)
 endif()
 
-###set(ENABLE_EXPAT_1_1 ON)
-#if(${ENABLE_EXPAT_1_1}=ON)
 if(ENABLE_EXPAT_1_1)
     message("   ***")
     message("   *** Build with local copy of expat 1.1")
     message("   ***")
-    add_definitions(-DGNU_gama_expat_1_1)
-    add_definitions(-DENABLE_EXPAT_1_1)
+    target_compile_definitions(qgama PRIVATE GNU_gama_expat_1_1 ENABLE_EXPAT_1_1)
 else()
     find_package(expat REQUIRED)
     target_link_libraries(qgama PRIVATE expat::expat)
@@ -202,7 +176,7 @@ if (WIN32)
 endif (WIN32)
 
 target_link_libraries(qgama PRIVATE
-  Qt6::Widgets Qt6::Sql Qt6::PrintSupport Qt6::SvgWidgets)
+    Qt6::Widgets Qt6::Sql Qt6::PrintSupport Qt6::SvgWidgets)
 
 # Building with plugins by default. If you don't want to build plugins,
 # use the following option to disable them
@@ -218,19 +192,21 @@ endif(BUILD_PLUGINS)
 set (GAMA_INSTDIR bin)
 add_subdirectory(gama)  # git clone https://git.savannah.gnu.org/git/gama.git
 
-install(TARGETS qgama DESTINATION .)
-install(FILES README.md DESTINATION .)
+install(TARGETS qgama DESTINATION ${CMAKE_INSTALL_BINDIR})
+install(FILES README.md DESTINATION ${CMAKE_INSTALL_BINDIR})
 
 # Run windeployqt.exe to copy dll libraries
 #
 if (${CMAKE_SYSTEM_NAME} MATCHES "Windows")
-   find_program(TOOL_WINDEPLOYQT NAMES windeployqt
-       PATH "${CMAKE_PREFIX_PATH}")
-
-   add_custom_command(TARGET qgama POST_BUILD
-       COMMAND ${TOOL_WINDEPLOYQT} $<TARGET_FILE_DIR:qgama>)
-
-   install(FILES $<TARGET_FILE_DIR:qgama>/ DESTINATION .)
+    find_program(TOOL_WINDEPLOYQT NAMES windeployqt
+        PATH "${CMAKE_PREFIX_PATH}/tools")
+    if (TOOL_WINDEPLOYQT)
+        add_custom_command(TARGET qgama POST_BUILD
+            COMMAND ${TOOL_WINDEPLOYQT} $<TARGET_FILE_DIR:qgama>)
+        install(FILES $<TARGET_FILE_DIR:qgama>/ DESTINATION .)
+    else()
+        message("   windeployqt not found, skipping post-build step.")
+    endif()
 endif()
 
 include(CPack)
