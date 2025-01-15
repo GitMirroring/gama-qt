@@ -1,11 +1,10 @@
 cmake_minimum_required(VERSION 3.18)
 
-project(qgama LANGUAGES CXX VERSION "2.08")
+project(qgama LANGUAGES CXX VERSION 2.08)
 
-configure_file ("${CMAKE_CURRENT_SOURCE_DIR}/configure.h.in"
-                "${CMAKE_CURRENT_SOURCE_DIR}/qgama/configure.h")
-
-message("Building " ${PROJECT_NAME} " " ${PROJECT_VERSION})
+set (QGAMA_CONFIGURE_NAME      qgama)
+set (QGAMA_CONFIGURE_VERSION   ${PROJECT_VERSION})
+set (QGAMA_CONFIGURE_COPYRIGHT 2025)
 
 if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/gama)
     message("Qgama cannot be build without GNU Gama project")
@@ -16,6 +15,11 @@ if (NOT EXISTS ${CMAKE_CURRENT_SOURCE_DIR}/gama)
     message(FATAL_ERROR
             "Directory ${CMAKE_CURRENT_SOURCE_DIR}/gama is missing")
 endif()
+
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/configure.h.in
+    ${CMAKE_CURRENT_SOURCE_DIR}/qgama/configure.h)
+
 
 set(CMAKE_INCLUDE_CURRENT_DIR ON)
 
