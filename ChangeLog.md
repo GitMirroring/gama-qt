@@ -7,6 +7,14 @@ file database, which does not need any special knowledge from the user.
 
 http://www.gnu.org/software/gama/qgama
 
+## 2.09
+
+* Cleanup CMakeLists.txt
+* Rename GNU_gama::GNU_gama_version() to GNU_gama::version()
+* Update CMakeLists.txt to handle qgama build with installed expat or
+  expat 1.1
+* Add expat version to About QGama screen
+
 ## 2.08
 
 New build with Qt version 6.8.0
@@ -27,6 +35,7 @@ to set all observation active status to 1 in the cluster or the
 network respectively. Observation status can be change to 0 during
 adjustment, for example when an observation target point is set to
 'unused' in the Points editor.
+
 
 
 ## 2.06.1
