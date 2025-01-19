@@ -1,7 +1,6 @@
 <RCC>
     <qresource prefix="/">
-        <!--  help/qgama.html changed to Markdown in qgama-2.09  -->
-        <file>help/qgama.md</file>
+        <file>help/qgama.html</file>
         <file>examples/example_01.gkf</file>
         <file>examples/example_02.gkf</file>
         <file>examples/example_03.gkf</file>
