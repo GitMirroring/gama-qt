@@ -1,3 +1,12 @@
+<! --       WARNING
+
+This file (qgama.md) is not used for displaying qgama help, because
+the resulting quality is very poor compared with qgama.html source.
+
+qgama version 2.08 (2025)
+
+-->
+
 # Qgama
 
 Qgama is a <a href="http://qt.io/">Qt</a> application for
