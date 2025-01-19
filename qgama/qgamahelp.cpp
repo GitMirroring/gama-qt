@@ -41,13 +41,13 @@ QGamaHelp::QGamaHelp(QWidget *parent) : QMainWindow(parent)
 {
     setWindowTitle(tr("Qgama help"));
 
-    QFile file(":/help/qgama.html");
+    QFile file(":/help/qgama.md");
     file.open(QIODevice::ReadOnly);
     QString text = file.readAll();
 
     auto edit = new QTextEdit;
     edit->setMinimumSize(800,500);
-    edit->setText(text);
+    edit->setMarkdown(text);
     edit->setReadOnly(true);
 
     setCentralWidget(edit);
