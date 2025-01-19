@@ -1,12 +1,3 @@
-<! --       WARNING
-
-This file (qgama.md) is not used for displaying qgama help, because
-the resulting quality is very poor compared with qgama.html source.
-
-qgama version 2.08 (2025)
-
--->
-
 # Qgama
 
 Qgama is a <a href="http://qt.io/">Qt</a> application for
@@ -99,6 +90,12 @@ database.
 * Drop Schema Tables, Delete All Data from the Schema, Delete Network Configuration
 
     are corresponding administrative database operations.
+
+* New Empty Configuration
+
+    Creates a new network configuration without points and observation
+    (implicit values are used for network adjustment parameters). The
+    menu dialog is similar to _Import Configuration File._
 
 * Import Examples
 
@@ -245,5 +242,16 @@ define how the role of the point coordinates in the adjustment:
     > constraint (the sum of squares of constrained coordinates is
     > minimal)
 
+    > Constrained coordinates are also special in that their given
+    > approximate values are not updated in possible linearization
+    > updates.
+
 All other points/coordinates (not explicitly specified) are unused in the
 adjustment.
+
+Observations editor is more tricky. You must remember that in qgama
+observations are organized by clusters. Cluster is a set of somehow
+related observations, for example observations measured from one
+point, or more generally, observations with the common covariance
+matrix. If you want to add observations to an empty configuration, you
+must first create a new cluster.
