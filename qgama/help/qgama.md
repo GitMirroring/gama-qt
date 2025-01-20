@@ -19,10 +19,10 @@ simultaneously.
 
 Start the program and select from the *Main Control Panel* menu
 
-* Database => Connect to Database => OK
-* Database => Import Examples => OK
-* Adjustment => Network Adjustment => *select an example* => OK
-* Adjustment => Run
+* Database   &rarr; Connect to Database &rarr; OK
+* Database   &rarr; Import Examples &rarr; OK
+* Adjustment &rarr; Network Adjustment &rarr; *select an example* &rarr; OK
+* Adjustment &rarr; Run
 
 and start experimenting with the adjustment. Enjoy!
 
@@ -33,8 +33,10 @@ temporarily displaying program's messages. This panel is displayed at
 program startup and the user typically starts with connection to a
 database.
 
-| Qgama      |  Main Control Panel    |
-|:------     |:----|
+&nbsp; <!-- forcing vertical space before the table --->
+
+| Qgama      |  Main Control Panel              |
+|:------     |:-----                            |
 | Database   |  Connect to database             |
 |            |* Import Configuration File       |
 |            |* Import Examples                 |
@@ -50,7 +52,7 @@ database.
 |            |  About Qt                        |
 
 > Functions marked \* can be run without connecting to a database first,
-> in such a case ??> implicit *in memory database* is used and the user is
+> in such a case implicit *in memory database* is used and the user is
 > responsible for exporting data if they are needed (for example export
 > configuration XML input file after editing the network configuration).
 
