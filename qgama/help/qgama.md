@@ -33,8 +33,6 @@ temporarily displaying program's messages. This panel is displayed at
 program startup and the user typically starts with connection to a
 database.
 
-&nbsp; <!-- forcing vertical space before the table --->
-
 | Qgama      |  Main Control Panel              |
 |:------     |:-----                            |
 | Database   |  Connect to database             |
